@@ -1,9 +1,8 @@
 import json
+from utils import load_file, path
 
-with open ('./data/visitors.json', 'r', encoding='utf-8') as f1:
-    visitors = json.load(f1)
-with open ('./data/employees.json', 'r', encoding='utf-8') as f2:
-    employees = json.load(f2)
+visitors = load_file(path('visitors'))
+employees = load_file(path('employees'))
 
 def read_characters(file):
     characters = ()
