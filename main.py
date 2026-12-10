@@ -1,4 +1,5 @@
 import time as t
+from utils import *
 
 def anim_wait(time, txt=""):
     delay = 0.15
@@ -41,10 +42,9 @@ def main():
         "identified_suspects": [],
         "found_clues": []
     }
+    write_json(detective, path('detective'))
     space(2)
     title()
     body(f"Dear {name}! You are invited to investigate")
     space(2)
     anim_wait(5, "Waiting...")
-
-main()
