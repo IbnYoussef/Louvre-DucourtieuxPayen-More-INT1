@@ -45,7 +45,8 @@ def _generate_game():
     ut.write_json(truth, "data/game_truth.json")
     return truth
     
-        
+def _display_status(detective, truth):
+    
 
 
 if __name__ == '__main__':
