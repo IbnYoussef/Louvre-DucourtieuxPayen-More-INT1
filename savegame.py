@@ -2,15 +2,13 @@ import time
 from utils import *
 
 def check():
-    file = path('savegame')
-    if file == "this file does not exists":
+    save = load_file(path('savegame'))
+    if save == 'this File does not exist':
         return False
+    elif save and save['detective'] and save['context'] and save['truth']:
+        return True
     else:
-        save = load_file(file)
-        if save and save['detective'] and save['context'] and save['truth']:
-            return True
-        else:
-            return False
+        return False
 
 def load():
     file = path('savegame')
