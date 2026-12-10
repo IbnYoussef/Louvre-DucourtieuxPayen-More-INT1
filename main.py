@@ -3,7 +3,7 @@ import time as t
 def anim_wait(time, txt=""):
     delay = 0.15
     anim = ["◐", "◓", "◑", "◒"]
-    for i in range(int(time+1/delay)):
+    for i in range(int((time+1)/delay)):
         print(f"{  anim[i % len(anim)] } {txt}", end="\r", flush=True)
         t.sleep(delay)
     print(" "*(len(txt)+2))
