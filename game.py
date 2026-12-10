@@ -16,4 +16,3 @@ def _generate_game():
     case_type = choice(cases)
     if case_type != "fake_theft":
         main_culprit = choice()
-_generate_game()
