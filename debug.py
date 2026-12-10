@@ -1,3 +1,4 @@
 import utils 
+import main
 
-utils.add_to_log("Test haha")
+main.main()

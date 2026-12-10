@@ -1,6 +1,7 @@
 from random import *
 import characters as ch
 import utils as ut
+from main import *
 
 def press_enter():
     i = input("⇒ Press enter to continue... ")
@@ -46,8 +47,30 @@ def _generate_game():
     return truth
     
 def _display_status(detective, truth):
-    
+    header(f"Investigation status — Chapter {detective['chapter']}")
+    body(f"Detective's score: {detective['score']}")
 
+    details = ""
+    if detective['identified_suspects'] != []:
+        for e in detective['identified_suspects']:
+            if e == detective['identified_suspects'][len(detective['identified_suspects'])-1]:
+                details += ch.CODES[e]
+            else:
+                details += ch.CODES[e] + ", "
+    body(f"Identified suspects ({len(detective['identified_suspects'])}/{len(ut.load_file('data/visitors.json'))}): {details}")
+
+    details = ""
+    if detective['found_clues'] != []:
+        for e in detective['found_clues']:
+            if e == detective['found_clues'][len(detective['found_clues'])-1]:
+                details += e
+            else:
+                details += e + ", "
+    body(f"Clues found ({len(detective['found_clues'])}/{len(ut.load_file('data/clues.json'))}): {details}")
+
+
+def _chapter1(detective, context, truth):
+    print(context)
 
 if __name__ == '__main__':
-    _generate_game()
+    _chapter1(ut.load_file("data/detective.json"), ut.load_file("data/savegame.json")["context"], ut.load_file("data/game_truth.json"))
