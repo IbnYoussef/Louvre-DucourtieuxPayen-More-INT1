@@ -5,7 +5,7 @@ import utils as ut
 def press_enter():
     i = input("⇒ Press enter to continue... ")
 
-def _generate_game():
+def generate_game():
     truth = {
         "main_culprit": None,
         "accomplice": None,
@@ -20,7 +20,7 @@ def _generate_game():
 
     if case_type != "fake_theft":
         truth["main_culprit"] = choice(ch.VISITORS)[0]
-    if case_type == "thief_with_accomplice":
+    elif case_type == "thief_with_accomplice":
         truth["accomplice"] = choice(ch.EMPLOYEES)[0]
     elif case_type == "frame_up":
         inno = []
@@ -44,9 +44,4 @@ def _generate_game():
 
     ut.write_json(truth, "data/game_truth.json")
     return truth
-    
-        
 
-
-if __name__ == '__main__':
-    _generate_game()
