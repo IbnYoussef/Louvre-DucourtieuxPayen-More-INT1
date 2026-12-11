@@ -1,7 +1,7 @@
 ## définit un dossier test_files et met tous tes fichiers de test dedans pour qu'ils partent pas dans un commit
 
 __pycache__/
-test.json
+test.py
 debug.json
 tempCodeRunnerFile.py
 test_files/
