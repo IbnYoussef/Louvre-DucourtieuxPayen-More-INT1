@@ -1,5 +1,6 @@
 import random
-from characters import VISITORS
+from characters import VISITORS, CODES
+from utils import *
 
 def choose_clues(case):
     clues = []
@@ -39,3 +40,29 @@ def targets(role, truth):
         "cleared": cleared, 
         "implicated": implicated 
         }
+
+def analyze(detective, truth):
+    scores = truth['base_scores']
+    clues = detective['found_clues']
+    info = load_file(path('clues'))
+    hypotheses = {}
+    for a in range(0,len(clues)):
+        if info[a]['id'] in range(0, len(clues)):
+            suspects = targets(info[a]['role'], truth)
+            for i in suspects['implicated']:
+                scores[s] += 15
+            for c in suspects['cleared']:
+                scores[c] -= 20
+        for j in scores:
+            if scores[j] >= 70:
+                hypotheses[j] = "Highly suspicious"
+            elif 45 <= scores[j] < 70:
+                hypotheses[j] = "suspicious"
+            elif 0 < scores[j] <= 10:
+                hypotheses[j] = "practically cleared"
+            elif scores[j] < 0 or scores[j] > 100:
+                print("Invalid Score")
+    detective['hypotheses'] = hypotheses
+    write_json(detective, './test_files/detective.json')
+    print(hypotheses)
+    return scores
