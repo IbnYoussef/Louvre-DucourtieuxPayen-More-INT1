@@ -63,6 +63,6 @@ def analyze(detective, truth):
             elif scores[j] < 0 or scores[j] > 100:
                 print("Invalid Score")
     detective['hypotheses'] = hypotheses
-    write_json(detective, './test_files/detective.json')
+    write_json(detective, path('detective')
     print(hypotheses)
     return scores
