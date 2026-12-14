@@ -8,7 +8,7 @@ def choose_clues(case):
     elif case == 'frame_up':
         clues = ['C08']
     else:
-        clues = ['C01', 'C02', 'CO3', 'C04', 'C05', 'C06', 'C07']
+        clues = ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07']
     return clues
 
 def targets(role, truth):
@@ -35,4 +35,7 @@ def targets(role, truth):
         for i in range(0,len(VISITORS)):
             if VISITORS[i][0] != truth['main_culprit'] and VISITORS[i][0] != truth['innocent']:
                 cleared.append(VISITORS[i][0])
-    return cleared, implicated
+    return { 
+        "cleared": cleared, 
+        "implicated": implicated 
+        }
