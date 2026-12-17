@@ -1,10 +1,10 @@
-import datetime
+import time
 import json
 import os
 
 def add_to_log(message):
-    with open("data/investigation_log.txt", "a") as logs:
-        string = f"[{datetime.datetime.now()}] {message} \n"
+    with open("data/investigation_log.txt", "a", encoding="utf-8") as logs:
+        string = f"{time.strftime('%d/%m/%Y %H:%M:%S')} {message}\n"
         logs.write(string)
 
 def replace_report(content):
