@@ -19,31 +19,31 @@ def generate_game():
     truth["case_type"] = case_type
 
     if case_type != "fake_theft":
-        truth["main_culprit"] = random.choice(VISITORS)[0]
+        truth["main_culprit"] = random.choice(ch.VISITORS)[0]
     
     if case_type == "thief_with_accomplice":
-        truth["accomplice"] = random.choice(EMPLOYEES)[0]
+        truth["accomplice"] = random.choice(ch.EMPLOYEES)[0]
     elif case_type == "frame_up":
         inno = []
-        for e in VISITORS:
+        for e in ch.VISITORS:
             if e[0] != truth["main_culprit"]:
                 inno.append(e[0])
         truth["innocent"] = random.choice(inno)
     
     scores = {}
-    for e in VISITORS:
+    for e in ch.VISITORS:
         scores[e[0]] = random.randint(5, 30)
-    for e in EMPLOYEES:
+    for e in ch.EMPLOYEES:
         scores[e[0]] = random.randint(5, 30)
     truth["base_scores"] = scores
 
-    items = load_file(path('stolen_items'))
+    items = ut.load_file(ut.path('stolen_items'))
     total = 0
     for e in items:
         total += e['estimated_value']
     truth["initial_theft_value"] = total
 
-    write_json(truth, path('game_truth'))
+    ut.write_json(truth, ut.path('game_truth'))
     return truth
     
 def _display_status(detective, truth):
@@ -86,6 +86,7 @@ def _chapter1(detective, context, truth):
     wait(2)
     print("You reach the Apollo Gallery: four empty display cases, a disabled alarm system and staff in shock. The investigation begins.")
     wait(1)
+    print("CHANGE CHAPTER !!!!!")
     press_enter()
 
 if __name__ == '__main__':
