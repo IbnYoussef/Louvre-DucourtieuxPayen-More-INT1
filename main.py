@@ -23,4 +23,4 @@ def main():
     title()
     print(f"Dear {name}! You are invited to investigate")
     space(1)
-    anim_wait(5, "...")
+    wait(5, "...")

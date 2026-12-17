@@ -1,7 +1,7 @@
 from random import *
 import characters as ch
 import utils as ut
-from main import *
+from ui import *
 
 def press_enter():
     i = input("⇒ Press enter to continue... ")
@@ -47,8 +47,8 @@ def _generate_game():
     return truth
     
 def _display_status(detective, truth):
-    header(f"Investigation status — Chapter {detective['chapter']}")
-    body(f"Detective's score: {detective['score']}")
+    print(header(f"Investigation status — Chapter {detective['chapter']}"))
+    print(f"Detective's score: {detective['score']}")
 
     details = ""
     if detective['identified_suspects'] != []:
@@ -57,7 +57,7 @@ def _display_status(detective, truth):
                 details += ch.CODES[e]
             else:
                 details += ch.CODES[e] + ", "
-    body(f"Identified suspects ({len(detective['identified_suspects'])}/{len(ut.load_file('data/visitors.json'))}): {details}")
+    print(f"Identified suspects ({len(detective['identified_suspects'])}/{len(ut.load_file('data/visitors.json'))}): {details}")
 
     details = ""
     if detective['found_clues'] != []:
@@ -66,11 +66,27 @@ def _display_status(detective, truth):
                 details += e
             else:
                 details += e + ", "
-    body(f"Clues found ({len(detective['found_clues'])}/{len(ut.load_file('data/clues.json'))}): {details}")
+    print(f"Clues found ({len(detective['found_clues'])}/{len(ut.load_file('data/clues.json'))}): {details}")
 
 
 def _chapter1(detective, context, truth):
-    print(context)
+    add_to_log("Reached Chapter 1")
+    print(header("CHAPTER 1 — DISCOVERY OF THE THEFT"))
+    print("Paris, 8:05 a.m. A cold March night has just ended.\nThe phone rings: the director of the Louvre Museum is on the line.")
+    wait(1)
+    print(f"“Detective {detective['name']}, you must come immediately! Last night, the Apollo Gallerywas robbed. Four major pieces have disappeared.”")
+    wait(1)
+    print("List of missing pieces:")
+    items = ut.load_file("data/stolen_items.json")
+    total = 0
+    for e in items:
+        total += e['estimated_value']
+        print(f" • {e['id']} — {e['name']} — display case {e['display_case']}, {e['location']} — {money(e['estimated_value'])}")
+    print(f" Total estimated value: {money(total)}")
+    wait(2)
+    print("You reach the Apollo Gallery: four empty display cases, a disabled alarm system and staff in shock. The investigation begins.")
+    wait(1)
+    press_enter()
 
 if __name__ == '__main__':
     _chapter1(ut.load_file("data/detective.json"), ut.load_file("data/savegame.json")["context"], ut.load_file("data/game_truth.json"))
