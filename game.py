@@ -51,7 +51,7 @@ def generate_game():
     write_json(truth, path('game_truth'))
     return truth
     
-def display_status(detective, truth):
+def display_status(detective):
     print(header(f"Investigation status — Chapter {detective['chapter']}"))
     print(f"Detective's score: {detective['score']}")
 
@@ -72,6 +72,28 @@ def collect_clue(detective, code, truth):
     detective['found_clues'] = discovered
     write_json(detective, path('detective'))
     return discovered
+
+def start_investigation(detective):
+    if check() == True:
+        saved = load()
+        truth = saved[2]['truth']
+        context = saved[1]['context']
+        detective = saved[0]['detective']
+        display_status(detective)
+    else:
+        truth = generate_game()
+        context = load_file(path('savegame'))['context']
+    chapter = detective['chapter']
+    if chapter == 1:
+        chapter1(detective, context, truth)
+        chapter2(detective, context, truth)
+        chapter3(detective, context, truth)
+    elif chapter == 2:
+        chapter2(detective, context, truth)
+        chapter3(detective, context, truth)
+    elif chapter == 3:
+        chapter3(detective, context, truth)
+    ## Ajouter les autres chapitres puis reset plus tard
 
 def chapter1(detective, context, truth):
     add_to_log("Reached Chapter 1")
