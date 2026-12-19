@@ -1,7 +1,10 @@
 from random import *
-import characters as ch
-import utils as ut
 from ui import *
+import random
+from characters import *
+from utils import *
+from clues import *
+from mini_games import *
 
 def press_enter():
     i = input("⇒ Press enter to continue... ")
@@ -19,10 +22,10 @@ def generate_game():
     truth["case_type"] = case_type
 
     if case_type != "fake_theft":
-        truth["main_culprit"] = random.choice(ch.VISITORS)[0]
+        truth["main_culprit"] = random.choice(VISITORS)[0]
     
     if case_type == "thief_with_accomplice":
-        truth["accomplice"] = random.choice(ch.EMPLOYEES)[0]
+        truth["accomplice"] = random.choice(EMPLOYEES)[0]
     elif case_type == "frame_up":
         inno = []
         for e in ch.VISITORS:
@@ -31,33 +34,24 @@ def generate_game():
         truth["innocent"] = random.choice(inno)
     
     scores = {}
-    for e in ch.VISITORS:
+    for e in VISITORS:
         scores[e[0]] = random.randint(5, 30)
-    for e in ch.EMPLOYEES:
+    for e in EMPLOYEES:
         scores[e[0]] = random.randint(5, 30)
     truth["base_scores"] = scores
 
-    items = ut.load_file(ut.path('stolen_items'))
+    items = load_file(path('stolen_items'))
     total = 0
     for e in items:
         total += e['estimated_value']
     truth["initial_theft_value"] = total
 
-    ut.write_json(truth, ut.path('game_truth'))
+    write_json(truth, ut.path('game_truth'))
     return truth
     
 def _display_status(detective, truth):
     print(header(f"Investigation status — Chapter {detective['chapter']}"))
     print(f"Detective's score: {detective['score']}")
-
-    details = ""
-    if detective['identified_suspects'] != []:
-        for e in detective['identified_suspects']:
-            if e == detective['identified_suspects'][len(detective['identified_suspects'])-1]:
-                details += ch.CODES[e]
-            else:
-                details += ch.CODES[e] + ", "
-    print(f"Identified suspects ({len(detective['identified_suspects'])}/{len(ut.load_file('data/visitors.json'))}): {details}")
 
     details = ""
     if detective['found_clues'] != []:
@@ -89,5 +83,33 @@ def _chapter1(detective, context, truth):
     print("CHANGE CHAPTER !!!!!")
     press_enter()
 
-if __name__ == '__main__':
-    _chapter1(ut.load_file("data/detective.json"), ut.load_file("data/savegame.json")["context"], ut.load_file("data/game_truth.json"))
+def collect_clue(detective, code, truth):
+    available = choose_clues(truth['case_type'])
+    discovered = detective['found_clues']
+    if code in available and code not in discovered:
+        discovered.append(code)
+    detective['found_clues'] = discovered
+    write_json(detective, path('detective'))
+    return discovered
+
+def chapter_2(detective, context, truth):
+    print("The scene is sealed off with police tape. You examine the display cases:")
+    print("the locks of V12, V14, V16 and V18 show recent micro-scratches, and the alarm system was disabled from 11:52 p.m. to 12:01 a.m.")
+    print("Only someone who knew the maintenance code could have done this.")
+    collect_clue(detective, 'C01', truth)
+    print("[+ Clue C01 added to your file]")
+    print("The director gives you access: “Open the camera room to review last night's recordings.”")
+    game = load_puzzle('P01')
+    print(game['title'])
+    print(game['question'])
+    attempt = int(input("Code (3 digits) : "))
+    while attempt != game['answer']:
+        print(game['hint'])
+        attempt = int(input("Code (3 digits) : "))
+    if attempt == game['answer']:
+        print('Well spotted! The light turns green.')
+    print("The camera room is open. The footage is being copied, analyzing it will take a few hours (it will be available in chapter 4).")
+    detective['chapter'] = 3
+    press_enter()
+    ## à finir avant le 20 ta grand mère
+

@@ -1,5 +1,5 @@
 import random
-from characters import VISITORS, CODES
+from characters import VISITORS
 from utils import *
 
 def choose_clues(case):
@@ -50,7 +50,7 @@ def analyze(detective, truth):
         if info[a]['id'] in range(0, len(clues)):
             suspects = targets(info[a]['role'], truth)
             for i in suspects['implicated']:
-                scores[s] += 15
+                scores[i] += 15
             for c in suspects['cleared']:
                 scores[c] -= 20
         for j in scores:
@@ -63,6 +63,6 @@ def analyze(detective, truth):
             elif scores[j] < 0 or scores[j] > 100:
                 print("Invalid Score")
     detective['hypotheses'] = hypotheses
-    write_json(detective, path('detective')
+    write_json(detective, path('detective'))
     print(hypotheses)
     return scores
