@@ -7,3 +7,7 @@ tempCodeRunnerFile.py
 test_files/
 Project Topic.pdf
 debug.py
+data/detective.json
+data/game_truth.json
+data/investigation_log.txt
+data/final_report.txt
