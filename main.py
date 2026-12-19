@@ -24,3 +24,4 @@ def main():
     print(f"Dear {name}! You are invited to investigate")
     print()
     wait(5, "...")
+    return detective
