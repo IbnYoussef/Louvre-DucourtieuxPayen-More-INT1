@@ -3,7 +3,7 @@ from utils import add_to_log
 
 def wait(time, txt=""):
     bypass = False
-    if bypass :
+    if bypass == True:
         print("")
     else:
         delay = 0.15
@@ -13,20 +13,12 @@ def wait(time, txt=""):
             t.sleep(delay)
         print(" "*(len(txt)+2))
 
-def ask(string):
-    print("⇒ {string}")
-    return input( f"⇒ {string}")
-
 def header(string):
     s = ""
     s += "╔" + "═" * (len(string) + 2) + "╗\n"
     s += "║ " + string + " ║\n"
     s += "╚" + "═" * (len(string) + 2) + "╝"
     return s
-
-def space(n=1):
-    for i in range(n):
-        print()
 
 def printlog(string):
     print(string)
