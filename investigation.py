@@ -30,8 +30,6 @@ def interrogate(detective, code, truth, context):
             testimony = random.choice(person['innocent'])
         else:
             testimony = random.choice(person['guilty'])
-    if context == None:
-        context = { "interrogated": [] }
     if code not in context["interrogated"]:
         context['interrogated'].append(code)
     if len(context["interrogated"]) <= 1:

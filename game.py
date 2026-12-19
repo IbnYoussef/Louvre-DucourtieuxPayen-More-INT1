@@ -6,6 +6,7 @@ from utils import *
 from clues import *
 from mini_games import *
 from savegame import *
+from investigation import *
 
 def press_enter():
     i = input("⇒ Press enter to continue... ")
@@ -88,6 +89,7 @@ def chapter1(detective, context, truth):
     print(f" Total estimated value: {money(total)}")
     wait(2)
     print("You reach the Apollo Gallery: four empty display cases, a disabled alarm system and staff in shock. The investigation begins.")
+    detective['chapter'] = 2
     save(detective, context, truth)
     wait(1)
     press_enter()
@@ -111,10 +113,62 @@ def chapter2(detective, context, truth):
     if attempt == game['answer']:
         print('Well spotted! The light turns green.')
     while attempt != game['answer']:
-        print(game['hint'])
+        print(f"Code Rejected. Hint: {game['hint']}")
         attempt = input("Code (3 digits) : ")
+    wait(2)
     print("The camera room is open. The footage is being copied, analyzing it will take a few hours (it will be available in chapter 4).")
     detective['chapter'] = 3
     save(detective, context, truth)
+    wait(1)
     press_enter()
 
+def chapter3(detective, context, truth):
+    add_to_log("Reached chapter 3")
+    if context == None:
+        context = { "interrogated": [] }
+    print(header("CHAPTER 3 — INTERROGATIONS"))
+    wait(1)
+    print("Seven visitors were in the museum during the night : ")
+    for i in range(0,len(VISITORS)):
+        print(f"  {VISITORS[i][0]} — {VISITORS[i][1]} ({VISITORS[i][2]})")
+    print("Five employees were on duty : ")
+    for j in range(0,len(EMPLOYEES)):
+        print(f"  {EMPLOYEES[j][0]} — {EMPLOYEES[j][1]} ({EMPLOYEES[j][2]})")
+    wait(1)
+    print("Question the people one by one. Type a code (V01 to V07, E01 to E05), 'help' to show the list again, or 'next' to move on to the next chapter.")
+    code = input("Code : ")
+    while code != 'next':
+        if code == 'help':
+            print('Visitors: V01 to V07. Employees: E01 to E05.')
+            code = input("Code : ")
+        else:
+            name = find_person(code)[1]
+            role = find_person(code)[2]            
+            print(f"You question {name}, {role} (present last night).")
+            printlog(f"{name} states '{interrogate(detective, code, truth, context)}'")
+            code = input("Code : ")
+    if code == 'next':
+        print("Before you leave the museum, a guard hands you the night log found on a USB stick in the security office.")
+    collect_clue(detective, 'C03', truth)
+    add_to_log("[+ Clue C03 added to your file]")
+    game = load_puzzle('P02')
+    wait(1)
+    print(game['title'])
+    wait(1)
+    print(game['text'])
+    attempt = input("Which keyword appears most often in this log? ")
+    while attempt != game['answer']:
+        print(f"Wrong keyord. Hint: {game['hint']}")
+        attempt = input("Which keyword appears most often in this log? ")
+    if attempt == game['answer']:
+        print("Correct. This detail confirms that several people were there.")
+    collect_clue(detective, 'C04', truth)
+    add_to_log('[+ Clue C04 added to your file]')
+    wait(1)
+    print('By cross-checking the statements, you spot a clear contradiction.')
+    collect_clue(detective, 'C05', truth)
+    add_to_log('[+ Clue C05 added to your file]')
+    detective['chapter'] = 4
+    save(detective, context, truth)
+    wait(1)
+    press_enter()

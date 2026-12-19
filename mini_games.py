@@ -5,5 +5,3 @@ def load_puzzle(id):
     for i in range(0,len(file)):
         if file[i]['id'] == id:
             return file[i]
-        break
-
