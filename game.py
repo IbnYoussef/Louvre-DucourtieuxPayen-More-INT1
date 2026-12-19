@@ -2,6 +2,7 @@ import random
 from characters import *
 from utils import *
 from clues import *
+from mini_games import *
 
 def press_enter():
     i = input("⇒ Press enter to continue... ")
@@ -54,3 +55,25 @@ def collect_clue(detective, code, truth):
     detective['found_clues'] = discovered
     write_json(detective, path('detective'))
     return discovered
+
+def chapter_2(detective, context, truth):
+    print("The scene is sealed off with police tape. You examine the display cases:")
+    print("the locks of V12, V14, V16 and V18 show recent micro-scratches, and the alarm system was disabled from 11:52 p.m. to 12:01 a.m.")
+    print("Only someone who knew the maintenance code could have done this.")
+    collect_clue(detective, 'C01', truth)
+    print("[+ Clue C01 added to your file]")
+    print("The director gives you access: “Open the camera room to review last night's recordings.”")
+    game = load_puzzle('P01')
+    print(game['title'])
+    print(game['question'])
+    attempt = int(input("Code (3 digits) : "))
+    while attempt != game['answer']:
+        print(game['hint'])
+        attempt = int(input("Code (3 digits) : "))
+    if attempt == game['answer']:
+        print('Well spotted! The light turns green.')
+    print("The camera room is open. The footage is being copied, analyzing it will take a few hours (it will be available in chapter 4).")
+    detective['chapter'] = 3
+    press_enter()
+    ## à finir avant le 20 ta grand mère
+
