@@ -1,5 +1,6 @@
 from ui import *
 from utils import *
+import game
 
 def title():
     print(header("Welcome to The Louvre Mystery !"))
@@ -23,4 +24,8 @@ def main():
     title()
     print(f"Dear {name}! You are invited to investigate")
     space(1)
-    wait(5, "...")
+    wait(3, "...")
+    game.start_investigation(detective)
+
+if __name__ == '__main__':
+    main()
