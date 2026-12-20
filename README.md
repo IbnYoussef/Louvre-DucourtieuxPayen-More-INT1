@@ -39,6 +39,7 @@ Enter your name, then follow the chapters. In chapter 3, type a code (V01 to V07
 - Six chapters
 - Saving and resuming
 - Final accusation (to come)
+- ui.py module to handle and centralize all the UI elements
  
 ## Logbook
  
