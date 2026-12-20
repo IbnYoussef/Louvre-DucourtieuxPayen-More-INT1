@@ -10,7 +10,7 @@ from investigation import *
 def press_enter():
     i = input("⇒ Press enter to continue... ")
 
-def generate_game():
+def _generate_game():
     truth = {
         "main_culprit": None,
         "accomplice": None,
@@ -50,7 +50,7 @@ def generate_game():
     write_json(truth, path('game_truth'))
     return truth
     
-def display_status(detective):
+def _display_status(detective):
     print(header(f"Investigation status — Chapter {detective['chapter']}"))
     print(f"Detective's score: {detective['score']}")
 
@@ -63,7 +63,7 @@ def display_status(detective):
                 details += e + ", "
     print(f"Clues found ({len(detective['found_clues'])}/{len(load_file('data/clues.json'))}): {details}")
 
-def collect_clue(detective, code, truth):
+def _collect_clue(detective, code, truth):
     available = choose_clues(truth['case_type'])
     discovered = detective['found_clues']
     if code in available and code not in discovered:
@@ -80,20 +80,20 @@ def start_investigation(detective):
         detective = saved[0]
         display_status(detective)
     else:
-        truth = generate_game()
+        truth = _generate_game()
         context = load_file(path('savegame'))['context']
     chapter = detective['chapter']
     if chapter == 1:
-        chapter1(detective, context, truth)
-        chapter2(detective, context, truth)
-        chapter3(detective, context, truth)
+        _chapter1(detective, context, truth)
+        _chapter2(detective, context, truth)
+        _chapter3(detective, context, truth)
     elif chapter == 2:
-        chapter2(detective, context, truth)
-        chapter3(detective, context, truth)
+        _chapter2(detective, context, truth)
+        _chapter3(detective, context, truth)
     elif chapter == 3:
         chapter3(detective, context, truth)
 
-def chapter1(detective, context, truth):
+def _chapter1(detective, context, truth):
     add_to_log("Reached Chapter 1")
     print(header("CHAPTER 1 — DISCOVERY OF THE THEFT"))
     print("Paris, 8:05 a.m. A cold March night has just ended.\nThe phone rings: the director of the Louvre Museum is on the line.")
@@ -114,7 +114,7 @@ def chapter1(detective, context, truth):
     wait(1)
     press_enter()
 
-def chapter2(detective, context, truth):
+def _chapter2(detective, context, truth):
     add_to_log("Reached Chapter 2")
     print(header("CHAPTER 2 — CRIME SCENE INSPECTION"))
     print("The scene is sealed off with police tape. You examine the display cases:")
@@ -122,7 +122,7 @@ def chapter2(detective, context, truth):
     print("the locks of V12, V14, V16 and V18 show recent micro-scratches, and the alarm system was disabled from 11:52 p.m. to 12:01 a.m.")
     wait(1)
     print("Only someone who knew the maintenance code could have done this.")
-    collect_clue(detective, 'C01', truth)
+    _collect_clue(detective, 'C01', truth)
     printlog("[+ Clue C01 added to your file]")
     wait(1)
     print("The director gives you access: “Open the camera room to review last night's recordings.”")
@@ -140,7 +140,7 @@ def chapter2(detective, context, truth):
     wait(1)
     press_enter()
 
-def chapter3(detective, context, truth):
+def _chapter3(detective, context, truth):
     add_to_log("Reached chapter 3")
     if context == None:
         context = { "interrogated": [] }
@@ -167,7 +167,7 @@ def chapter3(detective, context, truth):
             code = input("Code : ")
     if code == 'next':
         print("Before you leave the museum, a guard hands you the night log found on a USB stick in the security office.")
-    collect_clue(detective, 'C03', truth)
+    _collect_clue(detective, 'C03', truth)
     printlog("[+ Clue C03 added to your file]")
     solved = keywords(detective)
     if solved == True:
@@ -175,11 +175,11 @@ def chapter3(detective, context, truth):
     else:
         print('The keyword was "storage"')
     add_to_log('Keyword found')
-    collect_clue(detective, 'C04', truth)
+    _collect_clue(detective, 'C04', truth)
     printlog('[+ Clue C04 added to your file]')
     wait(1)
     print('By cross-checking the statements, you spot a clear contradiction.')
-    collect_clue(detective, 'C05', truth)
+    _collect_clue(detective, 'C05', truth)
     printlog('[+ Clue C05 added to your file]')
     detective['chapter'] = 4
     save(detective, context, truth)

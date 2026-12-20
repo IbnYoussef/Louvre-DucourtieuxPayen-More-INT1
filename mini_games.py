@@ -1,13 +1,13 @@
 from utils import *
 from ui import *
 
-def load_puzzle(id):
+def _load_puzzle(id):
     file = load_file(path('puzzles'))
     for i in range(0,len(file)):
         if file[i]['id'] == id:
             return file[i]
 
-def normalize(text):
+def _normalize(text):
     text = text.lower()
     text = text.replace("à", "a").replace("á", "a").replace("â", "a").replace("ã", "a").replace("ä", "a").replace("å", "a")
     text = text.replace("ç", "c")
@@ -20,7 +20,7 @@ def normalize(text):
     return text
 
 def logic_puzzle(detective):
-    game = load_puzzle('P01')
+    game = _load_puzzle('P01')
     print(game['title'])
     wait(1)
     print(game['question'])
@@ -38,7 +38,7 @@ def logic_puzzle(detective):
     return False
 
 def keywords(detective):
-    game = load_puzzle('P02')
+    game = _load_puzzle('P02')
     wait(1)
     print(game['title'])
     wait(1)

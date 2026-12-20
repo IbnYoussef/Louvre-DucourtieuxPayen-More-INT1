@@ -86,7 +86,6 @@ def found_cards(detective, truth):
 
 def display_cards(detective, truth):
     found = found_cards(detective, truth)
-    print(found)
     print("DISCOVERED CLUES:")
     for e in found:
         print(f" • {e['id']} - {e['title']}")
@@ -94,7 +93,7 @@ def display_cards(detective, truth):
             txt = ""
             for k in e['implicated']:
                 pers = find_person(k)
-                txt += f"{pers[1]} ({pers[2]})"
+                txt += f"{pers[1]} ({pers[2]}) "
             print(f"   ↳ Implicating : {txt}")
         if e['cleared'] != []:
             txt = ""
@@ -104,7 +103,6 @@ def display_cards(detective, truth):
             print(f"   ↳ Clearing : {txt}")
 
 def display_scores(scores):
-    print(scores)
     sort = []
     for e in scores:
         done = False
