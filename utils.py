@@ -8,11 +8,11 @@ def add_to_log(message):
         logs.write(string)
 
 def replace_report(content):
-    with open("data/final_report.txt", "w", encoding="utf_8") as f:
+    with open("data/final_report.txt", "w", encoding="utf-8") as f:
         f.write(content)
     f.close()
 
-def sort_scores(scores:dict):
+def sort_scores(scores: dict):
     keys = scores.keys()
     array = []
     for e in keys:
@@ -30,7 +30,7 @@ def path(name):
 
 def load_file(name):
     if os.path.exists(name) == False:
-        return "this file does not exists"
+        return "this file does not exist"
     else:
         with open(name, 'r', encoding='utf-8') as f:
             content = json.load(f)

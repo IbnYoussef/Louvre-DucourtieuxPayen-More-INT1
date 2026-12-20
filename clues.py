@@ -1,4 +1,3 @@
-import random
 from characters import *
 from utils import *
 from investigation import find_person
@@ -13,7 +12,7 @@ def choose_clues(case):
         clues = ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07']
     return clues
 
-def _targets(role, truth):
+def targets(role, truth):
     implicated = []
     cleared = []
 
@@ -52,9 +51,9 @@ def analyze(detective, truth):
     clues = detective['found_clues']
     info = load_file(path('clues'))
     hypotheses = {}
-    for a in range(0,len(clues)):
-        if info[a]['id'] in range(0, len(clues)):
-            suspects = _targets(info[a]['role'], truth)
+    for a in range(0,len(info)):
+        if info[a]['id'] in clues:
+            suspects = targets(info[a]['role'], truth)
             for i in suspects['implicated']:
                 scores[i] += 15
             for c in suspects['cleared']:
@@ -63,9 +62,9 @@ def analyze(detective, truth):
             if scores[j] >= 70:
                 hypotheses[j] = "Highly suspicious"
             elif 45 <= scores[j] < 70:
-                hypotheses[j] = "suspicious"
+                hypotheses[j] = "Suspicious"
             elif 0 < scores[j] <= 10:
-                hypotheses[j] = "practically cleared"
+                hypotheses[j] = "Practically cleared"
             elif scores[j] < 0 or scores[j] > 100:
                 print("Invalid Score")
     detective['hypotheses'] = hypotheses
@@ -79,7 +78,7 @@ def found_cards(detective, truth):
     enrich = []
     for e in clues:
         if e['id'] in found:
-            datas = _targets(e['role'], truth)
+            datas = targets(e['role'], truth)
             e['cleared'] = datas['cleared']
             e['implicated'] = datas['implicated']
             enrich.append(e)
