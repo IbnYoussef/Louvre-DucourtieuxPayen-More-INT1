@@ -194,5 +194,3 @@ def chapter3(detective, context, truth):
     save(detective, context, truth)
     wait(1)
     press_enter()
-
-start_investigation(load_file('data/detective.json'))
