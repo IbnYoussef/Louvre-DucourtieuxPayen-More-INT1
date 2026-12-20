@@ -10,6 +10,7 @@ def add_to_log(message):
 def replace_report(content):
     with open("data/final_report.txt", "w", encoding="utf_8") as f:
         f.write(content)
+    f.close()
 
 def sort_scores(scores:dict):
     keys = scores.keys()

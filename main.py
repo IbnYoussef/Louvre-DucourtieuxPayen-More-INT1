@@ -6,10 +6,10 @@ def title():
     print("Best text-based detective game in Python")
 
 def main():
-    print()
-    name = input("Enter your detective name : ")
+    space(1)
+    name = ask("Enter your detective name : ")
     while name == "":
-        name = input("Enter your detective name : ")
+        name = ask("Enter your detective name : ")
 
     detective = {
         "name": name,
@@ -19,9 +19,8 @@ def main():
         "found_clues": []
     }
     write_json(detective, path('detective'))
-    print()
+    space(1)
     title()
     print(f"Dear {name}! You are invited to investigate")
-    print()
+    space(1)
     wait(5, "...")
-    return detective

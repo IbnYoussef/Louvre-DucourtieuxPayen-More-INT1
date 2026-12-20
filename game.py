@@ -1,4 +1,3 @@
-from random import *
 from ui import *
 import random
 from characters import *
@@ -125,18 +124,16 @@ def chapter2(detective, context, truth):
     wait(1)
     print("Only someone who knew the maintenance code could have done this.")
     collect_clue(detective, 'C01', truth)
-    add_to_log("[+ Clue C01 added to your file]")
+    printlog("[+ Clue C01 added to your file]")
     wait(1)
     print("The director gives you access: “Open the camera room to review last night's recordings.”")
-    game = load_puzzle('P01')
-    print(game['title'])
-    print(game['question'])
-    attempt = input("Code (3 digits) : ")
-    if attempt == game['answer']:
+    solved = logic_puzzle(detective)
+    if solved == True:
         print('Well spotted! The light turns green.')
-    while attempt != game['answer']:
-        print(f"Code Rejected. Hint: {game['hint']}")
-        attempt = input("Code (3 digits) : ")
+        add_to_log('Camera room unlocked')
+    else:
+        print('You failed 3 times, the door is being forced')
+        add_to_log('Camera room door forced')
     wait(2)
     print("The camera room is open. The footage is being copied, analyzing it will take a few hours (it will be available in chapter 4).")
     detective['chapter'] = 3
@@ -172,24 +169,19 @@ def chapter3(detective, context, truth):
     if code == 'next':
         print("Before you leave the museum, a guard hands you the night log found on a USB stick in the security office.")
     collect_clue(detective, 'C03', truth)
-    add_to_log("[+ Clue C03 added to your file]")
-    game = load_puzzle('P02')
-    wait(1)
-    print(game['title'])
-    wait(1)
-    print(game['text'])
-    attempt = input("Which keyword appears most often in this log? ")
-    while attempt != game['answer']:
-        print(f"Wrong keyord. Hint: {game['hint']}")
-        attempt = input("Which keyword appears most often in this log? ")
-    if attempt == game['answer']:
+    printlog("[+ Clue C03 added to your file]")
+    solved = keywords(detective)
+    if solved == True:
         print("Correct. This detail confirms that several people were there.")
+    else:
+        print('The keyword was "storage"')
+    add_to_log('Keyword found')
     collect_clue(detective, 'C04', truth)
-    add_to_log('[+ Clue C04 added to your file]')
+    printlog('[+ Clue C04 added to your file]')
     wait(1)
     print('By cross-checking the statements, you spot a clear contradiction.')
     collect_clue(detective, 'C05', truth)
-    add_to_log('[+ Clue C05 added to your file]')
+    printlog('[+ Clue C05 added to your file]')
     detective['chapter'] = 4
     save(detective, context, truth)
     wait(1)
