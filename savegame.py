@@ -18,7 +18,7 @@ def load():
         game = load_file(file)
         data = ()
         data += (game['detective'],)
-        data += (game['context'])
+        data += (game['context'],)
         data += (game['truth'],)
         return data
 
