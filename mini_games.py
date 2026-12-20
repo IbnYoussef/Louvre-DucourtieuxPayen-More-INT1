@@ -24,19 +24,18 @@ def logic_puzzle(detective):
     print(game['title'])
     wait(1)
     print(game['question'])
-    nb = 0
     wait(1)
     attempt = input("Code (3 digits) : ")
-    if attempt == game['answer']:
-        detective['score'] += 10
-        return True
-    while attempt != game['answer'] and nb < 3:
-        print(game['hint'])
-        nb += 1
-        attempt = input("Code (3 digits) : ")
-    if nb == 3:
-        detective['score'] -= 10
-        return False
+    for nb in range(0,3):
+        if attempt == game['answer']:
+            detective['score'] += 10
+            return True
+        else:
+            print(f"Code Rejected ({2-nb} attempt(s) left). Hint: {game['hint']}")
+            if nb < 2: 
+                attempt = input("Code (3 digits) : ")
+    detective['score'] -= 10
+    return False
 
 def keywords(detective):
     game = load_puzzle('P02')
@@ -44,15 +43,14 @@ def keywords(detective):
     print(game['title'])
     wait(1)
     print(game['text'])
-    nb = 3
     attempt = input("Which keyword appears most often in this log? ")
-    while normalize(attempt) != game['answer'] and nb < 3:
-        print(f"Wrong keyord. Hint: {game['hint']}")
-        detective['score'] -= 2
-        nb += 1
-        attempt = input("Which keyword appears most often in this log? ")
-    if normalize(attempt) == game['answer']:
-        detective['score'] += 10
-        return True
-    if nb == 3:
-        return False
+    for nb in range(0,3):
+        if normalize(attempt) == game['answer']:
+            detective['score'] += 10
+            return True
+        else:
+            print(f"Wrong keyword ({3-nb} attempt(s) left). Hint: {game['hint']}")
+            detective['score'] -= 2
+            if nb < 2:
+                attempt = input("Which keyword appears most often in this log? ")
+    return False

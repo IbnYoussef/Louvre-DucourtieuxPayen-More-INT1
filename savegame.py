@@ -3,7 +3,7 @@ from utils import *
 
 def check():
     save = load_file(path('savegame'))
-    if save == 'this File does not exist':
+    if save == 'this file does not exist':
         return False
     elif save and save['detective'] and save['context'] and save['truth']:
         return True
@@ -12,7 +12,7 @@ def check():
 
 def load():
     file = path('savegame')
-    if file == "this file does not exists":
+    if file == "this file does not exist":
         return False
     else:
         game = load_file(file)

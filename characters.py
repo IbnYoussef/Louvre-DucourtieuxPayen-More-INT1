@@ -1,4 +1,3 @@
-import json
 from utils import load_file, path
 
 visitors = load_file(path('visitors'))

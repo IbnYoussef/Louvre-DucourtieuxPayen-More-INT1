@@ -75,9 +75,9 @@ def collect_clue(detective, code, truth):
 def start_investigation(detective):
     if check() == True:
         saved = load()
-        truth = saved[2]['truth']
-        context = saved[1]['context']
-        detective = saved[0]['detective']
+        truth = saved[2]
+        context = saved[1]
+        detective = saved[0]
         display_status(detective)
     else:
         truth = generate_game()
@@ -92,7 +92,6 @@ def start_investigation(detective):
         chapter3(detective, context, truth)
     elif chapter == 3:
         chapter3(detective, context, truth)
-    ## Ajouter les autres chapitres puis reset plus tard
 
 def chapter1(detective, context, truth):
     add_to_log("Reached Chapter 1")

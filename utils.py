@@ -30,7 +30,7 @@ def path(name):
 
 def load_file(name):
     if os.path.exists(name) == False:
-        return "this file does not exists"
+        return "this file does not exist"
     else:
         with open(name, 'r', encoding='utf-8') as f:
             content = json.load(f)
