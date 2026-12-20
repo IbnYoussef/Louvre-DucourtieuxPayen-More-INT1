@@ -17,7 +17,7 @@ def ask(string):
     return input( f"⇒ {string}")
 
 def space(n):
-    for i in range(1,n):
+    for i in range(0,n):
         print()
 
 def header(string):
