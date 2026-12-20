@@ -1,13 +1,13 @@
 from utils import *
 from ui import *
 
-def _load_puzzle(id):
+def load_puzzle(id):
     file = load_file(path('puzzles'))
     for i in range(0,len(file)):
         if file[i]['id'] == id:
             return file[i]
 
-def _normalize(text):
+def normalize(text):
     text = text.lower()
     text = text.replace("à", "a").replace("á", "a").replace("â", "a").replace("ã", "a").replace("ä", "a").replace("å", "a")
     text = text.replace("ç", "c")
@@ -20,7 +20,7 @@ def _normalize(text):
     return text
 
 def logic_puzzle(detective):
-    game = _load_puzzle('P01')
+    game = load_puzzle('P01')
     print(game['title'])
     wait(1)
     print(game['question'])
@@ -31,14 +31,14 @@ def logic_puzzle(detective):
             detective['score'] += 10
             return True
         else:
-            print(f"Code Rejected ({2-nb} attempt(s) left). Hint: {game['hint']}")
-            if nb < 2: 
+            if nb < 2:
+                print(f"Code Rejected ({2-nb} attempt(s) left). Hint: {game['hint']}")
                 attempt = input("Code (3 digits) : ")
     detective['score'] -= 10
     return False
 
 def keywords(detective):
-    game = _load_puzzle('P02')
+    game = load_puzzle('P02')
     wait(1)
     print(game['title'])
     wait(1)
@@ -49,8 +49,8 @@ def keywords(detective):
             detective['score'] += 10
             return True
         else:
-            print(f"Wrong keyword ({3-nb} attempt(s) left). Hint: {game['hint']}")
-            detective['score'] -= 2
             if nb < 2:
+                print(f"Wrong keyword ({2-nb} attempt(s) left). Hint: {game['hint']}")
+                detective['score'] -= 2
                 attempt = input("Which keyword appears most often in this log? ")
     return False

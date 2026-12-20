@@ -12,7 +12,7 @@ def replace_report(content):
         f.write(content)
     f.close()
 
-def sort_scores(scores:dict):
+def sort_scores(scores: dict):
     keys = scores.keys()
     array = []
     for e in keys:
