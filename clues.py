@@ -121,7 +121,3 @@ def display_scores(scores):
     print('SUSPECTS RANKING:')
     for e in sort:
         print(f" • {find_person(e['id'])[1]} ({find_person(e['id'])[2]}) : {e['score']}/100")
-
-
-#display_cards(load_file('data/detective.json'),load_file('data/game_truth.json'))
-display_scores(load_file('data/game_truth.json')['base_scores'])
