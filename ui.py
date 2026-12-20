@@ -13,6 +13,13 @@ def wait(time, txt=""):
             t.sleep(delay)
         print(" "*(len(txt)+2))
 
+def ask(string):
+    return input( f"⇒ {string}")
+
+def space(n):
+    for i in range(1,n):
+        print()
+
 def header(string):
     s = ""
     s += "╔" + "═" * (len(string) + 2) + "╗\n"
