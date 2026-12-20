@@ -17,9 +17,9 @@ def load():
     else:
         game = load_file(file)
         data = ()
-        data += ({ "detective": game['detective'] },)
-        data += ({ "context": game['context'] },)
-        data += ({ "truth": game['truth'] },)
+        data += (game['detective'],)
+        data += (game['context'])
+        data += (game['truth'],)
         return data
 
 def save(detective, context, truth):
