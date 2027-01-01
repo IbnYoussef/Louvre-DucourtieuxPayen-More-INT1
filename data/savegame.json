@@ -1,6 +1,39 @@
 {
-    "detective": null,
-    "context": null,
-    "truth": null,
-    "saved_at": null
+    "detective": {
+        "name": "ad",
+        "chapter": 4,
+        "score": 20,
+        "identified_suspects": [],
+        "found_clues": [
+            "C01",
+            "C03",
+            "C04",
+            "C05"
+        ]
+    },
+    "context": {
+        "interrogated": []
+    },
+    "truth": {
+        "main_culprit": "V03",
+        "accomplice": "E05",
+        "case_type": "thief_with_accomplice",
+        "innocent": null,
+        "initial_theft_value": 20600000,
+        "base_scores": {
+            "V01": 12,
+            "V02": 10,
+            "V03": 13,
+            "V04": 23,
+            "V05": 14,
+            "V06": 14,
+            "V07": 25,
+            "E01": 21,
+            "E02": 28,
+            "E03": 27,
+            "E04": 16,
+            "E05": 10
+        }
+    },
+    "saved_at": "01/01/2027 14:44:26"
 }

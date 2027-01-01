@@ -69,7 +69,6 @@ def analyze(detective, truth):
                 print("Invalid Score")
     detective['hypotheses'] = hypotheses
     write_json(detective, path('detective'))
-    print(hypotheses)
     return scores
 
 def found_cards(detective, truth):
@@ -86,35 +85,24 @@ def found_cards(detective, truth):
 
 def display_cards(detective, truth):
     found = found_cards(detective, truth)
-    print("DISCOVERED CLUES:")
-    for e in found:
-        print(f" • {e['id']} - {e['title']}")
-        if e['implicated'] != []:
-            txt = ""
-            for k in e['implicated']:
-                pers = find_person(k)
-                txt += f"{pers[1]} ({pers[2]}) "
-            print(f"   ↳ Implicating : {txt}")
-        if e['cleared'] != []:
-            txt = ""
-            for k in e['cleared']:
-                pers = find_person(k)
-                txt += f"{pers[1]} ({pers[2]})"
-            print(f"   ↳ Clearing : {txt}")
+    for card in found:
+        print(f" ◈ {card['title']}")
+        print(f" {card['text']}")
 
 def display_scores(scores):
-    sort = []
-    for e in scores:
-        done = False
-        i = 0
-        for s in sort:
-            if scores[e]>s['score']:
-                sort.insert(i, {'id': e, 'score': scores[e]})
-                done = True
-                break
-            i += 1
-        if not done:
-            sort.append({'id': e, 'score': scores[e]})
-    print('SUSPECTS RANKING:')
-    for e in sort:
-        print(f" • {find_person(e['id'])[1]} ({find_person(e['id'])[2]}) : {e['score']}/100")
+    ranked = sort_scores(scores)
+    print("--- Suspicion scores (out of 100) ---")
+    first = True
+    for item in ranked:
+        code = item[0]
+        score = item[1]
+        person = find_person(code)
+        if person[1] is not None:
+            name = person[1]
+        else:
+            name = code
+        if first:
+            print(f"  {name:<24} {score} ◄")
+            first = False
+        else:
+            print(f"  {name:<24} {score}")
