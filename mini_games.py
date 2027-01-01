@@ -54,3 +54,29 @@ def keywords(detective):
                 detective['score'] -= 2
                 attempt = input("Which keyword appears most often in this log? ")
     return False
+
+def inconsistency(detective, truth):
+    game = load_puzzle('P03')
+    wait(1)
+    print(f"--- {game['title']} ---")
+    wait(1)
+    for e in game['versions']:
+        if e['type'] == truth['case_type']:
+            print(e['question'])
+            for c in e['choices']:
+                print(f"{c}. {e['choices'][c]}")
+            attempts = 3
+            while attempts != 0:
+                answer = normalize(ask("Your choice (A, B or C): "))
+                if answer in ['a', 'b', 'c']:
+                    if answer == normalize(e['correct_answer']):
+                        detective['score'] += 10
+                        print("Inconsistency identified: you now know how to interpret these elements.")
+                        return True
+                    else:
+                        detective['score'] -= 3
+                        attempts -= 1
+                        print("Wrong answer...")
+            print(f"The correct answer was : {e['correct_answer']}")
+            return False
+    return False                    

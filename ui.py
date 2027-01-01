@@ -2,7 +2,7 @@ import time as t
 from utils import add_to_log
 
 def wait(time, txt=""):
-    bypass = False
+    bypass = True
     if bypass == True:
         print("")
     else:
